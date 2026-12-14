@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+/build/
+.env*
+*.pem
+*.key
+*.p12
+*.xh
+*.zip
+__pycache__/
+*.pyc
