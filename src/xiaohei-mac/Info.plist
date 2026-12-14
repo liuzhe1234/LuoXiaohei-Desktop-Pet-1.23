@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>罗小黑桌宠</string>
+<key>CFBundleDisplayName</key><string>罗小黑桌宠</string>
+<key>CFBundleExecutable</key><string>Xiaohei</string>
+<key>CFBundleIdentifier</key><string>studio.xiaohei.windowfriend</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.23</string>
+<key>CFBundleVersion</key><string>24</string>
+<key>CFBundleIconFile</key><string>Pet</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

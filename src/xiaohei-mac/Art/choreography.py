@@ -1,0 +1,145 @@
+"""Absolute key poses, in seconds. Each track has its own anticipation and settle."""
+
+def pose(**values): return values
+rest=pose()
+low=pose(hx=-6,hy=19,roll=-7,eye=.85,pitch=3,bx=7,by=10,hip=13,
+         ax=56,ay=209,bx2=105,by2=211,tx=180,ty=169,curl=12)
+raised=pose(hx=8,hy=-3,roll=5,gx=-6,gy=-3,ax=49,ay=134,pad=.95,
+            bx2=123,by2=210,tx=172,ty=167)
+jump=pose(hx=-8,hy=-5,roll=-7,gx=-7,gy=-5,bx=6,by=-4,hip=10,
+          ax=54,ay=167,bx2=102,by2=173,foot=20,farfoot=16,footy=-17,farfooty=-18,tx=196,ty=175,curl=-11)
+# Pose silhouettes studied at desktop size: cheek resting on paws, stalking,
+# hiding behind both paws, and a happy head toss after contact.
+cheek=pose(spine=-37,hx=0,hy=49,roll=-19,eye=.09,smile=.75,
+           ax=61,ay=207,bx2=104,by2=210,hip=10,foot=15,tx=179,ty=150,curl=16)
+stalk=pose(spine=-38,hx=-6,hy=45,roll=-15,gx=-6,gy=1,pupil=1.08,
+           ax=51,ay=211,bx2=109,by2=213,hip=15,foot=10,tx=190,ty=145,curl=10)
+cover=pose(hx=4,hy=17,roll=6,eye=.10,fore=1,spine=-15,
+           ax=81,ay=134,bx2=135,by2=138,tx=157,ty=161,curl=21)
+proud=pose(hx=5,hy=-8,roll=12,eye=.09,pitch=-6,smile=1,
+           ax=92,ay=162,bx2=127,by2=169,fore=1,foot=-4,tx=188,ty=150)
+sleep=pose(spine=-9,hx=0,hy=11,roll=-5,pitch=3,eye=.06,
+           ax=87,ay=208,bx2=125,by2=211,tx=163,ty=190,curl=8)
+peek={**sleep,'eye':.06,'wink':.82,'hy':7,'roll':-3,'gx':-4}
+# A yawn opens gradually, pauses at full stretch, then closes in two beats.
+yawn_peak=pose(jaw=1,eye=.08,pitch=-8,hy=-5,roll=4,spine=4,
+               ax=71,ay=148,bx2=118,by2=209,near_ear=6,tx=181,ty=165)
+wash_up=pose(eye=.12,hx=3,hy=7,roll=5,ax=75,ay=102,fore=0,tx=183,ty=172)
+wash_down=pose(eye=.14,hx=-2,hy=10,roll=-4,ax=58,ay=144,tx=176,ty=166)
+# The forelegs hang below the chin when held. The same drawings join
+# release to flight, and the final reach to both kinds of first contact.
+hanging=pose(airlegs=1,hy=-8,roll=-2,gy=6,ax=85,ay=193,bx2=130,by2=198,
+             foot=7,farfoot=-4,footy=-13,farfooty=-14,tx=175,ty=176)
+reach=pose(airlegs=1,hx=-5,hy=-9,roll=-3,spine=-9,hip=5,pitch=2,gy=8,bx=1,by=-6,
+           ax=74,ay=210,bx2=142,by2=207,foot=23,farfoot=8,
+           footy=-20,farfooty=-18,tx=191,ty=148,curl=-7)
+# Front paws fan out beneath the cheeks. The hind toes trail lower,
+# leaving four separate tips in the three-quarter silhouette.
+splayed=pose(airlegs=1,splay=1,hx=-2,hy=-17,pitch=1,roll=-3,gy=7,spine=-11,bx=-1,by=-3,hip=2,
+             ax=40,ay=184,bx2=186,by2=186,farfoot=-45,foot=24,farfooty=4,footy=8,
+             tx=188,ty=129,curl=4)
+contact=pose(airlegs=1,hx=-3,spine=-5,hip=3,hy=-4,pitch=2,gy=8,ax=73,ay=212,bx2=143,by2=212,
+             foot=12,farfoot=-5,footy=-9,farfooty=-8,tx=194,ty=153,curl=-5)
+soft_knees=pose(airlegs=1,hy=9,pitch=2,eye=.78,gy=6,by=6,hip=4,
+                ax=73,ay=212,bx2=143,by2=212,foot=7,farfoot=-4,
+                tx=188,ty=160,curl=6)
+tracks={
+'yawn':[(0,rest),(.40,pose(eye=.65,hy=3,ax=77,ay=181)),
+        (.79,pose(jaw=.36,eye=.32,hy=-1,pitch=-3,ax=71,ay=171)),
+        (1.22,yawn_peak),(1.60,{**yawn_peak,'roll':6,'tx':187}),
+        (1.93,pose(jaw=.35,pitch=-5,eye=.12,ax=78,ay=149)),
+        (2.17,pose(eye=.11,hy=5,ax=84,ay=161,smile=.65)),
+        (2.48,pose(eye=.62,hy=2,near_ear=-5)),(2.80,rest)],
+'wash':[(0,rest),(.36,pose(hy=9,roll=-6,eye=.35,ax=83,ay=155)),
+        (.73,wash_up),(1.04,wash_down),(1.31,wash_up),(1.65,wash_down),
+        (1.96,pose(eye=.11,hy=5,roll=-3,ax=75,ay=164)),(2.42,rest)],
+'listen':[(0,rest),(.30,pose(near_ear=-9,gx=6,gy=-2)),
+          (.76,pose(yaw=.38,hx=2,roll=8,gx=7,gy=-4,tx=169,ty=161,curl=17)),
+          (1.23,pose(yaw=.38,hx=2,roll=8,gx=7,gy=-4,near_ear=5,tx=185,ty=155)),
+          (1.67,pose(yaw=.12,roll=3,gx=-4,near_ear=-7,tx=190,ty=168)),
+          (2.13,rest)],
+'blink':[(0,rest),(.10,pose(eye=.5,ear=2)),(.17,pose(eye=.04,ax=83,ay=162,pitch=-2)),(.28,pose(eye=.25,gy=-5)),(.47,pose(eye=.95,gx=3,gy=-7,hy=-3,ax=85,ay=167)),(.85,rest)],
+'rub':[(0,rest),(.17,pose(gx=-6,near_ear=8,roll=-4)),
+       (.41,pose(spine=-18,hy=20,roll=-11,eye=.40,ax=69,ay=192,tx=169,ty=158)),
+       (.62,cheek),(.79,cheek),
+       (.96,{**cheek,'roll':-12,'hx':8,'hy':45,'tx':189,'ty':162}),
+       (1.11,pose(spine=-15,hy=18,roll=-8,eye=.12,ax=73,ay=193)),(1.28,rest)],
+'chin':[(0,rest),(.24,pose(pitch=-6,hy=-3,eye=.7,ax=78,ay=184)),(.50,pose(pitch=-12,hy=-8,roll=3,eye=.15,ax=77,ay=199,bx2=127,by2=211)),(.70,pose(pitch=-10,hy=-6,eye=.12,smile=.9,tx=171,ty=166,ax=78,ay=199)),(.89,pose(spine=9,foot=-5,bx2=119,by2=196,pitch=-13,hy=-9,roll=5,eye=.06,smile=1,near_ear=8,ax=76,ay=201,tx=182,ty=175)),(1.12,pose(pitch=-8,hy=-5,eye=.65,gy=-5,ax=76,ay=195)),(1.5,rest)],
+'paw':[(0,rest),(.12,pose(hx=4,roll=4,ax=95,ay=142,gx=-6,gy=6)),
+       (.28,{**cover,'bx2':123,'by2':173,'ax':80,'ay':131,'wink':.88}),
+       (.48,{**cover,'bx2':123,'by2':173,'ax':80,'ay':131,'wink':.88}),
+       (.67,pose(spine=-17,hx=-2,hy=18,roll=-7,ax=71,ay=182,gx=-6,gy=6)),
+       (.84,{**stalk,'ax':44,'ay':191,'pad':.85,'hy':36,'roll':-12}),
+       (1.0,{**stalk,'ax':46,'ay':198,'pad':.85,'hy':38,'roll':-12}),
+       (1.13,pose(spine=-18,hy=17,roll=-5,ax=76,ay=178,eye=.13,smile=.7)),(1.3,rest)],
+'bat':[(0,pose(ax=83,ay=150,bx2=123,by2=178,fore=1,gy=6)),
+       (.18,pose(spine=-14,hy=12,ax=48,ay=168,pad=.85,bx2=116,by2=177,fore=1,gx=-6)),
+       (.32,pose(spine=-8,hy=9,ax=85,ay=156,bx2=107,by2=171,fore=1,gx=-5)),
+       (.48,pose(spine=-21,hy=17,roll=-7,ax=84,ay=171,bx2=64,by2=166,fore=1,gx=-6)),
+       (.65,pose(spine=-17,hy=13,ax=80,ay=164,bx2=83,by2=171,fore=1,eye=.12,smile=1)),
+       (.87,pose(roll=5,eye=.12,ax=84,ay=160,bx2=118,by2=180)),(1.16,rest)],
+'tail':[(0,rest),(.15,pose(tx=155,ty=162,curl=19)),(.37,pose(tx=142,ty=167,curl=30,gx=7,gy=3)),(.65,pose(hx=8,roll=9,yaw=.57,gx=7,gy=6,ax=93,ay=184,tx=161,ty=153,curl=22)),(1.03,pose(hx=8,roll=8,yaw=.62,gx=7,gy=7,ax=90,ay=182,tx=180,ty=162)),(1.45,rest)],
+'tilt':[(0,rest),(.19,pose(gx=5,gy=-4,ax=85,ay=163)),(.49,pose(hx=5,roll=13,gx=4,gy=-3,ear=-5,ax=86,ay=168,tx=187,ty=172)),(.75,pose(hx=4,roll=10,gy=-2,ax=86,ay=168)),(1.02,rest)],
+'shield':[(0,rest),(.14,pose(ax=78,ay=147,bx2=132,by2=176,roll=4)),
+       (.31,cover),(.52,cover),(.69,{**cover,'bx2':132,'by2':157,'eye':.7,'gx':5}),
+       (.82,pose(hy=8,roll=4,ax=80,ay=148,bx2=129,by2=182)),(.97,rest)],
+# A three-quarter sulk keeps the near eye, ear lining and muzzle in view.
+'turn':[(0,rest),(.25,pose(yaw=-.23,gx=-5,ax=85,ay=180,near_ear=7)),
+        (.62,pose(spine=-23,by=3,yaw=-.88,hx=-5,roll=-8,eye=.85,gx=-6,ax=79,ay=202,bx2=118,by2=207,hip=9,tx=157,ty=156,curl=22)),
+        (1.05,pose(spine=-23,by=3,yaw=-.88,hx=-5,roll=-8,eye=.8,gx=-6,ax=79,ay=202,hip=9,tx=157,ty=157,curl=22)),
+        (1.38,pose(spine=-23,by=3,yaw=-.85,hx=-5,roll=-8,eye=.94,gx=8,gy=-3,pupil=1.12,near_ear=-8,ax=80,ay=201,hip=9,tx=164,ty=154)),
+        (1.84,pose(yaw=-.42,roll=6,gx=7,gy=-4,ax=88,ay=183,smile=.5,tx=182,ty=161)),
+        (2.12,pose(yaw=-.37,roll=6,gx=7,gy=-3,ax=91,ay=178,pupil=1.12,smile=.6,tx=187,ty=167)),
+        (2.45,pose(roll=3,gx=3,eye=.22,smile=.7,ax=86,ay=170)),(2.75,rest)],
+'sleep':[(0,sleep),(1.2,{**sleep,'ear':3,'hy':13,'tx':164,'ty':192,'curl':9}),(2.4,sleep)],
+'peek':[(0,sleep),(.32,peek),(.64,{**peek,'wink':.32,'ear':5}),(.98,{**peek,'wink':.94,'gx':5,'near_ear':-8}),(1.7,peek)],
+'wake':[(0,peek),(.32,pose(hy=14,roll=-5,eye=.42,ax=55,ay=207,bx2=109,by2=209,tx=174,ty=159)),(.66,pose(hy=-2,gy=-6,eye=.62,ax=58,ay=193,bx2=100,by2=204,hip=9,tx=189,ty=157)),(1.1,pose(roll=4,ear=-5,gx=-4,ax=71,ay=177)),(1.65,rest)],
+'stretch':[(0,rest),(.34,pose(roll=4,ax=68,ay=152,pad=.4)),(.72,raised),(2.25,{**raised,'gx':-3,'gy':-6,'tx':183,'ty':164}), (3.1,raised),(3.78,rest)],
+'five':[(0,raised),(.13,{**raised,'hy':6,'ax':66,'ay':151,'gy':-6}),
+       (.29,{**raised,'ax':43,'ay':107,'bx2':116,'by2':201,'pad':1,'hx':1,'hy':-6,
+             'roll':-5,'foot':9,'tx':176,'ty':154}),(.39,{**raised,'ax':43,'ay':107,'pad':1,'hy':-4}),
+       (.57,proud),(.73,proud),(.89,{**proud,'roll':-4,'hy':2,'ax':79,'ay':162,'tx':173,'ty':171}),
+       (1.04,pose(roll=4,eye=.16,ax=81,ay=161,tx=181,ty=169)),(1.19,rest)],
+'lifted':[(0,rest),
+          (.15,pose(airlegs=1,hy=-4,pitch=3,gy=7,ax=78,ay=225,bx2=135,by2=223,footy=5,farfooty=6,tx=181,ty=195)),
+          (.36,{**hanging,'ay':202,'by2':206,'roll':-4,'near_ear':5,'pupil':1.08}),
+          (.64,{**hanging,'eye':.82,'tx':182,'ty':168}),(1.12,hanging)],
+'brace':[(0,rest),(.11,pose(hy=9,eye=1,ax=67,ay=207,bx2=143,by2=207,tx=181,ty=161)),(.27,{**stalk,'ax':55,'ay':218,'bx2':135,'by2':217,'roll':-3,'gy':6,'tx':187,'ty':152}),(.40,{**stalk,'near_ear':8,'gx':5,'pupil':1.16,'ax':55,'ay':217,'bx2':135,'by2':217}),(.53,{**stalk,'ax':56,'ay':216,'bx2':133,'by2':215,'roll':-2,'eye':1,'gy':5})],
+'inspect':[(0,low),(.29,pose(hx=-12,hy=13,roll=-13,pitch=7,gx=-3,gy=8,ax=62,ay=215,bx2=117,by2=211)),(.62,pose(hx=-14,hy=16,roll=-11,pitch=6,gy=8,ax=61,ay=214,tx=183,ty=166)),(.79,pose(hx=-7,hy=7,roll=-8,eye=.20,smile=.7,near_ear=6)),(.94,rest)],
+'hide':[(0,rest),(.30,pose(hx=-6,hy=8,roll=-6,gy=8,ax=76,ay=189)),
+       (.64,stalk),(1.04,{**stalk,'ax':49,'ay':221,'bx2':119,'by2':209,'roll':-13,'gy':8}),
+       (1.31,{**stalk,'ax':49,'ay':221,'bx2':119,'by2':209,'roll':-13,'gy':8}),
+       (1.57,{**stalk,'ax':61,'ay':211,'gx':7,'near_ear':-8}),(2.34,low)],
+'found':[(0,low),(.24,pose(hy=9,roll=-9,gy=5,ax=63,ay=212)),(.49,pose(pupil=1.16,near_ear=-7,hx=7,roll=9,yaw=.3,gx=7,ear=-5,ax=77,ay=180,tx=180,ty=165)),(.71,pose(eye=.12,smile=1,roll=6,ax=74,ay=156,tx=187,ty=168)),(.94,rest)],
+'chaseHei':[(0,pose(little=1,lx=203,ly=208,gx=6,gy=7)),(.35,pose(little=1,lx=167,ly=195,behind=1,gx=7,yaw=.4,roll=6,ax=94,ay=175)),(.75,pose(little=1,lx=64,ly=191,behind=1,yaw=.5,gx=6,ax=98,ay=175)),
+            (.94,pose(little=1,lx=55,ly=199,yaw=.38,gx=-7,pupil=1.18,near_ear=-9,ax=92,ay=170)),(1.13,pose(spine=-28,hy=28,bx2=96,by2=200,little=1,lx=52,ly=205,yaw=-.45,gx=-8,roll=-6,ax=64,ay=188,tx=184,ty=179)),
+            (1.56,pose(little=1,lx=179,ly=203,behind=1,yaw=-.5,gx=-7,ax=65,ay=190)),
+            (2.06,pose(spine=-20,hy=20,roll=10,little=1,lx=172,ly=201,gx=7,yaw=.35,tx=184,ty=191,curl=22,ax=90,ay=183)),
+            (2.70,pose(little=1,lx=166,ly=206,gx=5,gy=6,tx=169,ty=191,curl=26))],
+'gaze':[(0,pose(gx=1,gy=-3)),(.53,pose(gx=1,gy=-5,ear=-2)),(.81,pose(eye=.4,hy=-1,ax=83,ay=169)),(.97,pose(eye=.05,ax=87,ay=172)),(1.18,pose(eye=.09,smile=1,roll=3,ax=86,ay=171)),(1.33,pose(eye=.83,gy=2,ax=77,ay=185)),(1.77,{**cheek,'wink':.68,'gx':2}),(2.10,cheek),(2.69,rest)],
+'pounce':[(0,low),(.16,stalk),(.26,{**stalk,'hip':19,'tx':166,'ty':147}),
+       (.38,{**stalk,'hip':10,'tx':195,'ty':141}),(.48,stalk),
+       (.61,pose(spine=-25,hx=-10,hy=3,roll=-7,gx=-8,ax=39,ay=164,bx2=80,by2=171,
+                  hip=7,foot=25,footy=-18,farfoot=16,farfooty=-14,tx=199,ty=159)),
+       (.75,{**stalk,'ax':46,'bx2':82,'hy':43,'tx':200,'ty':158,'gy':7}),
+       (.91,{**stalk,'ax':49,'bx2':84,'hy':40,'gx':0,'gy':8,'near_ear':6}),(1.18,rest)],
+'walk':[(0,pose(ax=70,ay=205,bx2=130,by2=205,foot=8,farfoot=-8,hx=-3)),
+        (.18,pose(spine=-21,ax=54,ay=197,bx2=135,by2=211,foot=14,farfoot=-13,footy=-7,roll=4,near_ear=-5,hy=3,tx=187,ty=170)),
+        (.35,pose(ax=80,ay=211,bx2=115,by2=198,foot=-8,farfoot=11,farfooty=-6,roll=-4,smile=.65,hy=-3,tx=176,ty=168)),
+        (.52,pose(spine=-12,ax=95,ay=208,bx2=102,by2=197,foot=-11,farfoot=14,farfooty=-4,hy=1,tx=169,ty=175)),
+        (.72,pose(ax=70,ay=205,bx2=130,by2=205,foot=8,farfoot=-8,hx=-3))],
+'jump':[(0,low),(.16,jump),(.38,{**jump,'ax':43,'ay':158,'bx2':84,'by2':172,'tx':203,'ty':168}),(.64,pose(hy=2,gy=7,ax=64,ay=215,bx2=114,by2=211,foot=9,farfoot=4,footy=-8,farfooty=-5,tx=183,ty=165))],
+'fall':[(0,hanging),(.09,{**hanging,'gy':8,'near_ear':-3,'ay':199,'by2':203,'tx':184,'ty':165}),
+        (.27,reach),(.42,contact)],
+'highFall':[(0,hanging),(.19,splayed),
+            (.37,{**splayed,'ax':38,'ay':184,'bx2':188,'by2':185,'foot':25,'tx':191,'ty':127}),
+            (.58,contact)],
+'land':[(0,contact),(.13,soft_knees),
+        (.27,{**soft_knees,'hy':3,'eye':.32,'tx':181,'ty':171}),(.48,rest)],
+'highLand':[(0,contact),
+            (.14,{**soft_knees,'hy':21,'spine':-12,'by':9,'eye':.63,'tx':194,'ty':143}),
+            (.28,{**soft_knees,'hy':9,'eye':.3,'wink':.8,'tx':184,'ty':157}),(.42,rest)]
+}
+for name,(dx,dy) in {'left':(-7,1),'right':(8,0),'up':(1,-8),'down':(1,7)}.items():
+    tracks['watch_'+name]=[(0,rest),(.17,pose(gx=dx*.7,gy=dy*.7)),(.37,pose(gx=dx,gy=dy,ear=-2,ax=83,ay=166))]
+    tracks['circle_'+name]=[(0,pose(gx=dx,gy=dy)),(.22,pose(gx=dx,gy=dy,roll=dx*.75+dy*.26,yaw=dx*.026,pitch=dy*.38,ax=75,ay=155,tx=181-dx,ty=173))]

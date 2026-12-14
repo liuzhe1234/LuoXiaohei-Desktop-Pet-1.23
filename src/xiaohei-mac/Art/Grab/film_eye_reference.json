@@ -1,0 +1,145 @@
+{
+  "film": {
+    "title": "罗小黑战记 · 精彩看点 11",
+    "url": "https://www.bilibili.com/bangumi/play/ep691033?t=33",
+    "fps": 25,
+    "frames": [
+      828,
+      889
+    ],
+    "source_size": [
+      360,
+      640
+    ],
+    "source_crop_xywh": [
+      0,
+      222,
+      184,
+      178
+    ]
+  },
+  "method": "The white area is the neutral bright core (minimum RGB channel above 151, spread below 50) of the connected sclera support (minimum above 120, spread below 55). Both film and pet use these thresholds. This includes narrow upper crescents joined through antialiased grey pixels. Coordinates follow the viewer. Run check_film_match.py --reference-crops DIR to reproduce film measurements.",
+  "tolerances": {
+    "white_fraction": 0.1,
+    "pupil_y": 0.1,
+    "pupil_x": 0.09,
+    "lower_white": 0.075,
+    "lid_rise": 0.23,
+    "lid_arch": 0.11,
+    "width_height": 0.36,
+    "closed_lid_degrees": 13.0,
+    "crown_shift_in_head_widths": 0.095,
+    "exposure_pixel_change": 4.0
+  },
+  "tolerance_basis": "Film apertures are roughly 11–25 pixels high. Fraction ranges account for 1–2 low-resolution boundary pixels plus antialiasing. Upper-lid slopes use two sampled columns and have higher localization uncertainty. Shape ratio is unitless; eyelid angle in degrees. A relative head landmark may differ by under 0.10 head width. An 8-bit RGB mean difference up to 4 covers the minor contour variation inside a held film beat (2.21 at f871).",
+  "eye_exposures": [
+    [
+      851,
+      853
+    ],
+    [
+      854,
+      864
+    ],
+    [
+      865,
+      866
+    ],
+    [
+      867,
+      869
+    ],
+    [
+      870,
+      872
+    ],
+    [
+      873,
+      874
+    ],
+    [
+      875,
+      878
+    ]
+  ],
+  "eyes": {
+    "854": [
+      {
+        "white_fraction": 0.4429,
+        "pupil_y": 0.52,
+        "pupil_x": 0.6905,
+        "lower_white": 0.08,
+        "lid_rise": -0.04,
+        "lid_arch": 0.1,
+        "width_height": 0.84
+      },
+      {
+        "white_fraction": 0.4216,
+        "pupil_y": 0.5652,
+        "pupil_x": 0.6765,
+        "lower_white": 0.0435,
+        "lid_rise": -0.2609,
+        "lid_arch": 0.087,
+        "width_height": 0.7391
+      }
+    ],
+    "867": [
+      {
+        "white_fraction": 0.3628,
+        "pupil_y": 0.5,
+        "pupil_x": 0.6538,
+        "lower_white": 0.0769,
+        "lid_rise": 0.0,
+        "lid_arch": 0.0,
+        "width_height": 1.0
+      },
+      {
+        "white_fraction": 0.4231,
+        "pupil_y": 0.6,
+        "pupil_x": 0.7083,
+        "lower_white": 0.0,
+        "lid_rise": 0.3333,
+        "lid_arch": 0.0333,
+        "width_height": 1.6
+      }
+    ],
+    "870": [
+      {
+        "white_fraction": 0.4312,
+        "pupil_y": 0.5,
+        "pupil_x": 0.6786,
+        "lower_white": 0.0833,
+        "lid_rise": 0.0833,
+        "lid_arch": 0.0417,
+        "width_height": 1.1667
+      },
+      {
+        "white_fraction": 0.5054,
+        "pupil_y": 0.6,
+        "pupil_x": 0.7174,
+        "lower_white": 0.0667,
+        "lid_rise": 0.4,
+        "lid_arch": 0.0,
+        "width_height": 1.5333
+      }
+    ]
+  },
+  "closed_lid_degrees": {
+    "851": [
+      16.2602,
+      -30.0184
+    ],
+    "865": [
+      36.2095,
+      -33.6901
+    ],
+    "873": [
+      -6.7329,
+      -38.3675
+    ]
+  },
+  "crown_shift_in_head_widths": [
+    -0.2716,
+    -0.1676
+  ]
+}

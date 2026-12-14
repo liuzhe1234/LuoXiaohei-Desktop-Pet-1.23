@@ -1,0 +1,2 @@
+# Used by bake.py, bake_hold.py and the finished-cel checks.
+Pillow==12.3.0

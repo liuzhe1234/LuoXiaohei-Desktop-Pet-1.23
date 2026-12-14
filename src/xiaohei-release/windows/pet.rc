@@ -1,0 +1,2 @@
+#include "common.rc"
+30 RCDATA "sprites.bin"

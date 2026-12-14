@@ -1,0 +1,1434 @@
+{
+ "Grab/high.png": [
+  1440,
+  1680
+ ],
+ "Grab/hold.png": [
+  1440,
+  4032
+ ],
+ "Grab/low.png": [
+  1440,
+  1200
+ ],
+ "Grab/recover-0.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-1.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-10.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-11.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-12.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-13.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-14.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-15.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-16.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-17.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-18.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-19.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-2.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-20.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-21.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-22.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-23.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-24.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-25.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-26.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-27.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-28.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-29.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-3.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-30.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-31.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-32.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-33.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-34.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-35.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-36.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-37.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-38.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-39.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-4.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-40.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-41.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-42.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-43.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-44.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-45.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-46.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-47.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-48.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-49.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-5.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-50.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-51.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-52.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-53.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-54.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-55.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-56.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-57.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-58.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-59.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-6.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-60.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-61.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-62.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-63.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-64.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-65.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-66.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-67.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-68.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-69.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-7.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-70.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-71.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-72.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-73.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-8.png": [
+  1440,
+  288
+ ],
+ "Grab/recover-9.png": [
+  1440,
+  288
+ ],
+ "Tiptoe/tipLeft.png": [
+  1440,
+  1920
+ ],
+ "Tiptoe/tipLeft0.png": [
+  1920,
+  1920
+ ],
+ "Tiptoe/tipLeft1.png": [
+  1920,
+  1920
+ ],
+ "Tiptoe/tipRight.png": [
+  1440,
+  1920
+ ],
+ "Tiptoe/tipRight0.png": [
+  1920,
+  1920
+ ],
+ "Tiptoe/tipRight1.png": [
+  1920,
+  1920
+ ],
+ "bat.png": [
+  960,
+  2160
+ ],
+ "blink.png": [
+  960,
+  1440
+ ],
+ "brace.png": [
+  960,
+  1200
+ ],
+ "chaseHei.png": [
+  960,
+  4080
+ ],
+ "chin.png": [
+  960,
+  2400
+ ],
+ "circle_down.png": [
+  960,
+  480
+ ],
+ "circle_left.png": [
+  960,
+  480
+ ],
+ "circle_right.png": [
+  960,
+  480
+ ],
+ "circle_up.png": [
+  960,
+  480
+ ],
+ "dsh-heixiu-0.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-1.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-10.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-11.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-12.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-13.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-14.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-15.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-16.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-17.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-18.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-19.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-2.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-20.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-21.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-22.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-23.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-24.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-25.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-26.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-27.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-3.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-4.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-5.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-6.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-7.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-8.png": [
+  240,
+  240
+ ],
+ "dsh-heixiu-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-bored-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-celebrate-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-daze-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-12.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-13.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-14.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-15.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-16.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-17.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-18.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-19.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-20.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-21.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-eat-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-12.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-13.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-14.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-15.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-16.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-17.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-18.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-19.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-20.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-21.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-22.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-23.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-full-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-pillow-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-play-heixiu-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-roll-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-run-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-12.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-13.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-14.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-15.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-16.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-17.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-18.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-19.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-20.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-21.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-22.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-23.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-24.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-25.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-26.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-27.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-sneak-eat-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-11.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-12.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-13.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-14.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-15.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-16.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-17.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-18.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-19.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-20.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-21.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-22.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-23.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-24.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-25.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-26.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-27.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-28.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-29.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-30.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-31.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-32.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-33.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-wave-9.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-0.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-1.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-10.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-2.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-3.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-4.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-5.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-6.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-7.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-8.png": [
+  240,
+  240
+ ],
+ "dsh-main-wiggle-9.png": [
+  240,
+  240
+ ],
+ "fall.png": [
+  960,
+  960
+ ],
+ "five.png": [
+  960,
+  2400
+ ],
+ "found.png": [
+  960,
+  1440
+ ],
+ "gaze.png": [
+  960,
+  4080
+ ],
+ "heixiu-0.png": [
+  240,
+  240
+ ],
+ "heixiu-1.png": [
+  240,
+  240
+ ],
+ "heixiu-2.png": [
+  240,
+  240
+ ],
+ "heixiu-3.png": [
+  240,
+  240
+ ],
+ "heixiu-4.png": [
+  240,
+  240
+ ],
+ "hide.png": [
+  960,
+  3600
+ ],
+ "highFall.png": [
+  960,
+  1200
+ ],
+ "highLand.png": [
+  960,
+  960
+ ],
+ "inspect.png": [
+  960,
+  1440
+ ],
+ "jump.png": [
+  960,
+  1440
+ ],
+ "land.png": [
+  960,
+  960
+ ],
+ "lick-0.png": [
+  240,
+  240
+ ],
+ "lick-1.png": [
+  240,
+  240
+ ],
+ "lick-2.png": [
+  240,
+  240
+ ],
+ "lick-3.png": [
+  240,
+  240
+ ],
+ "lick-4.png": [
+  240,
+  240
+ ],
+ "lick-5.png": [
+  240,
+  240
+ ],
+ "lick-6.png": [
+  240,
+  240
+ ],
+ "lick-7.png": [
+  240,
+  240
+ ],
+ "lifted.png": [
+  960,
+  2160
+ ],
+ "listen.png": [
+  960,
+  3360
+ ],
+ "paw.png": [
+  960,
+  2160
+ ],
+ "peek.png": [
+  960,
+  2640
+ ],
+ "pounce.png": [
+  960,
+  2400
+ ],
+ "rub.png": [
+  960,
+  1920
+ ],
+ "shield.png": [
+  960,
+  1680
+ ],
+ "sleep.png": [
+  960,
+  3600
+ ],
+ "sniff.png": [
+  960,
+  3600
+ ],
+ "sniff_left.png": [
+  960,
+  3600
+ ],
+ "startle.png": [
+  960,
+  2880
+ ],
+ "startle_left.png": [
+  960,
+  2880
+ ],
+ "stretch.png": [
+  960,
+  5520
+ ],
+ "tail.png": [
+  960,
+  2160
+ ],
+ "tilt.png": [
+  960,
+  1680
+ ],
+ "turn.png": [
+  960,
+  4080
+ ],
+ "wake.png": [
+  960,
+  2640
+ ],
+ "walk.png": [
+  960,
+  1200
+ ],
+ "wash.png": [
+  960,
+  3600
+ ],
+ "watch_down.png": [
+  960,
+  720
+ ],
+ "watch_left.png": [
+  960,
+  720
+ ],
+ "watch_right.png": [
+  960,
+  720
+ ],
+ "watch_up.png": [
+  960,
+  720
+ ],
+ "wave-0.png": [
+  240,
+  240
+ ],
+ "wave-1.png": [
+  240,
+  240
+ ],
+ "wave-10.png": [
+  240,
+  240
+ ],
+ "wave-11.png": [
+  240,
+  240
+ ],
+ "wave-12.png": [
+  240,
+  240
+ ],
+ "wave-13.png": [
+  240,
+  240
+ ],
+ "wave-14.png": [
+  240,
+  240
+ ],
+ "wave-15.png": [
+  240,
+  240
+ ],
+ "wave-2.png": [
+  240,
+  240
+ ],
+ "wave-3.png": [
+  240,
+  240
+ ],
+ "wave-4.png": [
+  240,
+  240
+ ],
+ "wave-5.png": [
+  240,
+  240
+ ],
+ "wave-6.png": [
+  240,
+  240
+ ],
+ "wave-7.png": [
+  240,
+  240
+ ],
+ "wave-8.png": [
+  240,
+  240
+ ],
+ "wave-9.png": [
+  240,
+  240
+ ],
+ "yawn.png": [
+  960,
+  4320
+ ]
+}
