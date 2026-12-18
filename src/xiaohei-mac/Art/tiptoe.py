@@ -4,7 +4,8 @@ from pathlib import Path
 import json
 from PIL import Image
 from cat import cat
-from approach import smooth
+from approach import approach_pose, planted_pose, smooth, SNIFF_RELEASE
+from sniff_stride import ready_drawing, stride_blend
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'Sprites' / 'Tiptoe'
@@ -42,6 +43,45 @@ def pose(side, lean, down, phase=0, blink=0, lookback=0, flick=0, reach=16):
         near_ear=-9 * lean + 6 * sway + 12 * flick, ear=4 * lean - 3 * sway,
         tx=tail_x, ty=181 - ((32 if side < 0 else 6) + 9 * cos(phase * 2 * pi)) * lean - 8 * flick,
         curl=side * -9 * lean)
+
+
+def ready_keys(side):
+    """Start from two planted paws after smelling, skipping the licking pose."""
+    def lean_progress(t):
+        edge=.18
+        if t<edge:
+            return .5*t*t/(edge*(1-edge))
+        if t>1-edge:
+            return 1-lean_progress(1-t)
+        return (t-.5*edge)/(1-edge)
+    for i in range(START):
+        t=i/START
+        travel=lean_progress(t)
+        flick=sin(pi*t)**2
+        k=pose(side,.14+.86*travel,1,flick=flick)
+        tail=pose(side,travel,1,flick=flick)
+        k.update(ax=87-4*travel,bx2=124+7*travel,foot=8*travel,farfoot=-8*travel,
+                 tx=tail['tx'],ty=tail['ty'],curl=tail['curl'])
+        yield k
+
+
+def draw_ready(side,name,marks):
+    from eyes import rig, source
+    clip=name+'Ready'
+    sheet=Image.new('RGBA',(6*240,2*240))
+    marks[clip]=[]
+    sniff='sniff_left' if side<0 else 'sniff'
+    planted=planted_pose(sniff)
+    before=approach_pose(sniff,SNIFF_RELEASE)
+    old_eyes=source(0,before.point,before.roll)
+    for i,k in enumerate(ready_keys(side)):
+        image,points=cat(k,None)
+        u=stride_blend(i)
+        if u<1:
+            image=ready_drawing(planted,image,k,points,before.point,old_eyes,rig(k),u)
+        sheet.paste(image,(i%6*240,i//6*240))
+        marks[clip].append([[round(x,2),round(y,2)] for x,y in points])
+    sheet.save(OUT/(clip+'.png'))
 
 
 def keys(side):
@@ -83,6 +123,8 @@ def bake():
                     sheet.paste(image, (i % 8 * 240, (row * 2 + i // 8) * 240))
                     marks[clip].append([[round(x,2),round(y,2)] for x,y in points])
             sheet.save(OUT / (clip + '.png'))
+    for side,name in [(-1,'tipLeft'),(1,'tipRight')]:
+        draw_ready(side,name,marks)
     (OUT/'hits.json').write_text(json.dumps(marks,separators=(',',':')))
 
 

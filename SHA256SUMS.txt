@@ -1,2 +1,2 @@
-aa0268940e2b478abbb628f54d87fb8d8b9af95fb431f48e71b175a2b4bbc277  Xiaohei-macOS.dmg
-a7c2cc1c0e827ccc7b3b90025fff65fd62876143de525b474669e036569a4c1d  Xiaohei-Windows-x64.exe
+2ea62524663aac3ec4eda27b1f306711c3d154c790b204fb879df04eb783044f  Xiaohei-macOS.dmg
+c3c1ed3efc1de1e3bc1147db1a032cf710342305b8f186ff01c0239f7e6050bd  Xiaohei-Windows-x64.exe

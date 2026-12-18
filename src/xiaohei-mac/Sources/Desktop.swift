@@ -224,6 +224,7 @@ final class Companion:NSObject,NSApplicationDelegate {
         stopWalking(at:now)
         nextWander=now+quietPause()
         visit.cancel()
+        behavior.cancelSniff()
         pressedAt=now;behavior.notice(at:pressedAt)
         lowersPawBeforeHold = view.rendered.cel==view.bank.address(Pose(clip:"still"))
         down=point;startBase=base;pressedZone=z;dragging=false
@@ -306,6 +307,12 @@ final class Companion:NSObject,NSApplicationDelegate {
     }
 
     private func beginRelease(to end:CGPoint,id:CGWindowID?,heldIndex:Int?,high:Bool,at t:Double) {
+        var end=end
+        if !high {
+            let screen=screenFor(end).visibleFrame
+            let strip=ledges.first(where:{$0.id==id && $0.supports(end.x,margin:14)})?.rect ?? screen
+            end.x=xhMatLandingX(end.x,scale,screen.minX,screen.maxX,strip.minX,strip.maxX)
+        }
         let start=CGPoint(x:base.x,y:base.y+displayLift)
         let duration=view.bank.grab.duration(from:heldIndex,high:high)
         trip=Trip(from:start,to:end,start:t,duration:duration,arc:0,landing:high ? .highLand:.land,
@@ -353,6 +360,10 @@ final class Companion:NSObject,NSApplicationDelegate {
                 support=nil;drop(at:t);return
             }
             if let old=support {moving.to.x+=edge.windowX-old.windowX;support=edge}
+            if moving.landing == .land {
+                let screen=screenFor(moving.to).visibleFrame
+                moving.to.x=xhMatLandingX(moving.to.x,scale,screen.minX,screen.maxX,edge.rect.minX,edge.rect.maxX)
+            }
             moving.to.y=edge.top;trip=moving;return
         }
         guard trip==nil,let old=support else {return}
@@ -387,7 +398,7 @@ final class Companion:NSObject,NSApplicationDelegate {
     }
 
     private func stroll(at t:Double, mouse:CGPoint) -> Bool {
-        let invite=visit.observe(mouse:mouse,base:base,scale:scale,time:t)
+        var invite=visit.observe(mouse:mouse,base:base,scale:scale,time:t)
         guard trip==nil,down==nil,let limits=walkLimits else {
             stopWalking(at:t)
             return false
@@ -397,7 +408,11 @@ final class Companion:NSObject,NSApplicationDelegate {
         if wasNearby && !nearby {nextWander=max(nextWander,t+Double.random(in:4...9))}
         wasNearby=nearby
         if steps==nil {
-            guard behavior.mood == .sit, t-behavior.started>=0.12 else {return false}
+            let ready=behavior.mood == .sniff && xhSniffReady(t-behavior.started) != 0
+            if ready && behavior.noseStep != 0 && xhNearMuzzle(point.x,point.y) != 0 {
+                invite=CGFloat(behavior.noseStep)
+            }
+            guard (ready && invite != nil) || (behavior.mood == .sit && t-behavior.started>=0.12) else {return false}
             let invited=invite != nil
             if invited {
                 behavior.notice(at:t)
@@ -409,7 +424,10 @@ final class Companion:NSObject,NSApplicationDelegate {
             }
             let direction=invite ?? (wanderRight ? 1.0 : -1.0)
             guard let path=Tiptoe(x:base.x,limits:limits,scale:scale,direction:direction,
-                                 invited:invited,start:t,steps:Int.random(in:0..<4)==0 ? 2:1) else {nextWander=t+quietPause();return false}
+                                 invited:invited,start:t,steps:Int.random(in:0..<4)==0 ? 2:1,fromSniff:ready) else {
+                behavior.cancelSniff();nextWander=t+quietPause();return false
+            }
+            if ready {view.pose=Pose(clip:"still")}
             steps=path
             behavior.enter(.walk,at:t,for:.infinity)
         }
@@ -566,7 +584,7 @@ final class Companion:NSObject,NSApplicationDelegate {
             身体侧面    点前爪和尾巴之间的腰侧，小黑会趴地扭动；再点翻滚，再点奔跑。跑动中再点又会趴下扭动。
             悄悄散步    光标移开后，它偶尔会偷偷挪一两步。再靠近时，它会停下来，眼睛跟着光标转。
             靠你一步    把光标停在脸旁边，等它挪过来。停着只挪一步，移远再靠近可以再逗它。
-            靠近它    靠近时小黑先把爪子放在脚边，慢移会探两下头，快速划过会缩头动耳。头回正后才抬爪。
+            嗅一嗅    光标在鼻尖附近停一小会儿，小黑会放下前爪，闭眼探头嗅两下，睁眼后朝你挪一步。快速划过会缩头动耳。
             摸摸头    轻点眨眼，慢慢来回摸会蹭。舔爪时被打断，还会接着舔。
             爪和尾    点前爪会先缩再伸，紧接着再碰，会换两只爪来拍。点尾尖会卷尾回头。
             连续戳    点胸口会歪头，一秒内再点会举爪挡脸。
@@ -575,11 +593,11 @@ final class Companion:NSObject,NSApplicationDelegate {
             移窗沿    拖动它坐着的普通窗口，快一点，它会扒住边缘。
             躲猫猫    在脸前晃一下，藏到脚下，再从另一边探出来。
             逗黑咻    黑咻出现时点它；也可以用爪印菜单叫它出来。
-            对视    光标轻轻停在鼻尖前约两秒。
+            对视    光标轻轻停在两眼之间、鼻尖上方约两秒。
             挠下巴    在两眼下方慢慢来回划。
             转圈    围着它的脸连续画三圈，它会伸爪截住你。
             叫过来    在可落脚的窗顶边外侧或桌面底边轻点两下。
-            接它落地    让小黑坐在露出的窗沿上。按住，往上提一点再松手，看它轻轻点地。沿同一条竖线提起约一只小黑高再放手，看它仰头张开四肢，落地时低下头。
+            接它落地    让小黑坐在露出的窗沿上。稍稍提起再松手，它会摊成一张猫毯，趴一会儿再抬眼坐好。提起约一只小黑高，它会仰头展爪，落地时低下头。
             击掌    伸懒腰时点伸出的前爪，击掌成功后会高兴得跳起来。菜单里也能叫它伸懒腰。
             """
             let w=NSWindow(contentRect:NSRect(x:0,y:0,width:530,height:455),styleMask:[.titled,.closable,.resizable],backing:.buffered,defer:false)
@@ -658,7 +676,7 @@ extension Companion {
             var phases=[Double?]()
             var samples=[(Double,Data)](),indexes=Set<Int>(),seen=false,returned=false
             let start=now
-            for step in 0..<115 {
+            for step in 0..<155 {
                 let deadline=start+Double(step)/30
                 if deadline>now {Thread.sleep(forTimeInterval:deadline-now)}
                 if (1...steps).contains(step) {
@@ -674,7 +692,8 @@ extension Companion {
                 if view.pose.clip==name {
                     seen=true;indexes.insert(view.bank.index(view.pose))
                 } else if seen {
-                    try l.require("I01",view.pose.clip=="still","靠近动作完整收势后显示正常坐姿")
+                    let fromSniff=self.steps?.fromSniff==true && view.rendered.cel.clip.hasSuffix("Ready")
+                    try l.require("I01",name=="sniff" ? fromSniff : view.pose.clip=="still","嗅完直接接双爪着地的迈步准备，动耳后正常回坐")
                     returned=true
                 }
                 guard let bitmap=view.bitmapImageRepForCachingDisplay(in:view.bounds) else {throw NSError(domain:"I01 截帧",code:1)}
@@ -683,7 +702,7 @@ extension Companion {
                 samples.append((now-start,bitmap.representation(using:.png,properties:[:])!))
                 if returned {break}
             }
-            try l.require("I01",seen && returned && indexes.count>=20,"小尺寸实机系统鼠标移动触发 "+name+"，连续显示 "+String(indexes.count)+" 个动作帧并回坐姿")
+            try l.require("I01",seen && returned && indexes.count>=20,"小尺寸实机系统鼠标移动触发 "+name+"，连续显示 "+String(indexes.count)+" 个动作帧并衔接下一姿势")
             if name=="sniff" {
                 let startX=base.x
                 var positions=[Double]()
@@ -694,6 +713,10 @@ extension Companion {
                     }
                     tick()
                     positions.append(base.x)
+                    guard let bitmap=view.bitmapImageRepForCachingDisplay(in:view.bounds) else {throw NSError(domain:"I17 截帧",code:1)}
+                    view.cacheDisplay(in:view.bounds,to:bitmap)
+                    phases.append(nil)
+                    samples.append((now-start,bitmap.representation(using:.png,properties:[:])!))
                 }
                 try l.require("I17",abs(base.x-startX-32*scale)<0.1 && self.steps==nil &&
                     zip(positions,positions.dropFirst()).allSatisfy { $0 <= $1+0.001 },
@@ -1266,8 +1289,19 @@ extension Companion {
                 }
             }
         }
-        try ledger.require("I17",recorded.count==348,
+        try ledger.require("I17",recorded.filter{!$0.contains("Ready")}.count==348,
                            "左右各 8 种短步，三档大小共 48 次贴边，完整采集 256 张短步画格")
+        for sign in [-1.0,1.0] {
+            reset(0.5);nextWander=time+60
+            let origin=base
+            let nose=CGPoint(x:panel.frame.minX+(110+11*sign)*scale,y:panel.frame.maxY-141*scale)
+            try sample(far,"smell")
+            for _ in 0..<268 {try sample(nose,"smell")}
+            try ledger.require("I17",abs(base.x-origin.x-32*sign*scale)<0.01 && base.y==origin.y && steps==nil,
+                               "鼻尖停留，闭眼嗅完后沿水平方向走一步")
+        }
+        try ledger.require("I17",recorded.filter{$0.contains("Ready")}.count==24,
+                           "左右两侧各 12 张从双爪落地开始的迈步准备画格")
         reset(0.64);nextWander=time+60
         let center=base
         try sample(far,"pass")

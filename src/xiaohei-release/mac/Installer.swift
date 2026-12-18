@@ -143,7 +143,7 @@ final class Wizard: NSObject, NSApplicationDelegate {
         page = p
         heading.stringValue = ["欢迎安装罗小黑桌宠","准备安装","正在安装小黑…","安装成功"][p]
         body.stringValue = [
-            "小黑会坐在窗沿陪你，偶尔偷偷走几步。\n\n版本 1.23  ·  仅为当前用户安装",
+            "小黑会坐在窗沿陪你，偶尔偷偷走几步。\n\n版本 1.24.1  ·  仅为当前用户安装",
             "将安装到个人目录的「应用程序」文件夹。\n\n~/Applications/罗小黑桌宠.app\n"+(model.installed ? "将更新这里的旧版本。" : "需要约 110 MB 磁盘空间。"),
             "正在复制应用和动作素材，并检查文件完整性。",
             "希望每次开机登录后都见到小黑吗？\n\n稍后也可以重新打开安装向导调整此选项。"

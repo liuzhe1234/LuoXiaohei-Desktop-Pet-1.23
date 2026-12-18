@@ -61,7 +61,8 @@ def rounded_stroke(stage, points, radii, fill=BLACK, outer=INK):
             draw.ellipse(((x-r)*S, (y-r)*S, (x+r)*S, (y+r)*S), fill=col)
 
 
-def forepaw(stage, root, toe, side, bearing, elbow_bend=(0,0)):
+def forepaw(stage, root, toe, side, bearing, elbow_bend=(0,0), *,
+            wrist_delta=0., tip_delta=0.):
     # One tapered foreleg with a rounded toe. The two side lines fade into the
     # chest at the shoulder rather than cutting across the leg like a sleeve.
     x,y=root
@@ -80,6 +81,7 @@ def forepaw(stage, root, toe, side, bearing, elbow_bend=(0,0)):
         u=i/(len(points)-1)
         # Broader at the upper foreleg and paw, narrowing gently at the wrist.
         radius=mix(9.6,11.8,u)-2.2*math.sin(math.pi*u)+bearing*.45*u
+        radius+=mix(wrist_delta,tip_delta,smooth((u-.56)/.44))
         nx,ny=-uy,ux
         outer.append((px+nx*radius,py+ny*radius))
         inner.append((px-nx*radius,py-ny*radius))
@@ -348,14 +350,16 @@ def main():
     # 《嘿》5591 → 5593 → 5595 → 5597, two film frames apart at each beat.
     high_times = film_clock([(0, 0), (9, 8), (17, 14), (20, 16), (23, 18),
                              (24, 18.8), (29, 20), (32, 23), (38, 28)])
-    # 《唷》2218 → 2222 → 2228. Preserve the six exposures spent turning after contact.
-    low_times = film_clock([(0, 0), (7, 6), (10, 8), (13, 10), (18, 16), (25, 22)])
+    # One drawing per desktop tick. Round start times DOWN at the manifest's
+    # precision so a 30 Hz sampler never skips a cel at a rounded-up boundary.
+    low_times = [(i*100000//30)/100000 for i in range(46)]
     high = bake('high', high_frame, high_times, 20, [
         (2, '松手'), (7, '仰头展爪'), (14, '四爪张开'), (19, '低头迎沿'),
         (20, '前爪触沿'), (23, '贴低缓冲'), (27, '尾巴落下'), (32, '抬眼'), (38, '落稳')])
     low = bake('low', low_frame, low_times, 10, [
-        (1, '松手'), (6, '垂爪轻跳'), (9, '向下看'), (10, '前爪触沿'),
-        (13, '低头承重'), (17, '抬脸'), (21, '侧看'), (25, '坐稳')])
+        (1, '松手'), (5, '前爪伸开'), (9, '四爪摊开'), (10, '前爪触沿'),
+        (16, '下巴贴沿'), (27, '摊成猫毯'), (32, '悄悄抬眼'),
+        (39, '撑起身子'), (45, '坐稳')])
     manifest = dict(size=SIZE, columns=COLS, footBaseline=224, clips=dict(high=high, low=low))
     (OUT / 'motion.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')) + '\n')
 

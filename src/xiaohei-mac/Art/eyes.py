@@ -1,10 +1,11 @@
 """Export paired eye apertures in source pixels. Uses the same poses as the sprite sheets."""
 import json, math
 from pathlib import Path
-from approach import REACH, FLINCH, smooth
+from approach import approach_pose, release_time, smooth, sniff_expression, SNIFF_RELEASE
 from bridges import weights, poses_for
 from cat import BASE
-from tiptoe import keys, pose
+from sniff_stride import stride_blend
+from tiptoe import keys, pose, ready_keys
 
 root = Path(__file__).resolve().parents[1] / 'Sprites'
 
@@ -50,18 +51,30 @@ def source(i, transform=lambda x,y:(x,y), angle=0):
     return out
 
 def approach(name,count):
-    track = REACH if name.startswith('sniff') else FLINCH
-    sign = -1 if name.endswith('_left') else 1
     for i in range(count):
-        t = max(track[0][0],min(i*(track[-1][0]+.48)/(count-1),track[-1][0]))
-        a,b = next((a,b) for a,b in zip(track,track[1:]) if t<=b[0]+1e-8)
-        u = smooth((t-a[0])/(b[0]-a[0]))
-        reach,h,roll,ear = [x+(y-x)*u for x,y in zip(a[1:],b[1:])]
-        angle = math.radians(roll*sign*.6)
-        c,s = math.cos(angle),math.sin(angle)
-        def transform(x,y):
-            return (107+reach*sign*.83+c*(x-107)-s*(y-144),144+h+s*(x-107)+c*(y-144))
-        yield source(0, transform, angle)
+        t=i*(release_time(name)+.48)/(count-1)
+        if name.startswith('sniff') and sniff_expression(t)[0]>0:
+            # A dynamic iris would paint white eyes over the hand-drawn lids.
+            yield []
+            continue
+        pose=approach_pose(name,t)
+        yield source(0,pose.point,pose.roll)
+
+
+def stride_ready(side):
+    before=approach_pose('sniff_left' if side<0 else 'sniff',SNIFF_RELEASE)
+    old=source(0,before.point,before.roll)
+    for i,k in enumerate(ready_keys(side)):
+        u=stride_blend(i)
+        target=rig(k)
+        if u<1:
+            # The registration already follows the stride centres. Only the
+            # size and tilt of the aperture change with the ink contours.
+            coords={1,2,6,7,10,11,15,16}
+            yield [b if i and j in coords else a+(b-a)*u for j,(a,b) in enumerate(zip(old,target))]
+        else:
+            yield target
+
 
 def bake():
     clips=json.loads((root/'clips.json').read_text())
@@ -75,6 +88,8 @@ def bake():
         data[name]=[rig(k) for k in keys(side)]
         for group in range(2):
             data[name+str(group)]=[rig(pose(side,1,1,phase=i/16,reach=(4*group+j)*2)) for j in range(4) for i in range(16)]
+    for side,name in [(-1,'tipLeft'),(1,'tipRight')]:
+        data[name+'Ready']=list(stride_ready(side))
     extra=json.loads((root/'Bridges/poses.json').read_text())['extra']
     data['Bridges']=[rig({k:BASE[k]+v/weights[k] for k,v in zip(weights,row)}) for row in extra]
     counts={k:len(v) for k,v in {**clips,**json.loads((root/'Tiptoe/hits.json').read_text()),'Bridges':extra}.items()}

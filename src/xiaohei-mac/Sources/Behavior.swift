@@ -31,7 +31,12 @@ final class Behavior {
     private var nextIdle = 5.0
     private var previousPoint: CGPoint?
     private var previousTime = 0.0
-    private var noseSince: Double?
+    private var gazeSince: Double?
+    private var snout=XHSnout()
+    private(set) var noseStep=0
+    func cancelSniff() {
+        snout.waiting=0; noseStep=0; gazeSince=nil
+    }
     private var faceSeen = -100.0
     private var previousAngle: Double?, arc = 0.0
     private var brush=XHBrush()
@@ -53,13 +58,14 @@ final class Behavior {
 
     func play(_ action: OriginalAction, at now: Double) {
         original=action
-        tapCount=0; previousTap = -100; strokes=0; arc=0; previousAngle=nil; noseSince=nil
+        tapCount=0; previousTap = -100; strokes=0; arc=0; previousAngle=nil; gazeSince=nil
         let cycle=bank.duration(action)
         let repeats=max(1,ceil(3.0/cycle))
         enter(.original,at:now,for:repeats*cycle)
     }
 
     func enter(_ new: Mood, at now: Double, for seconds: Double, keep: Bool = false) {
+        if new != .sniff {cancelSniff()}
         routine.playing=0
         returningToLick=nil
         if keep && mood == .lick {
@@ -163,7 +169,7 @@ final class Behavior {
     }
 
     func resetPointer() {
-        previousPoint=nil; previousAngle=nil; arc=0; strokes=0; noseSince=nil
+        previousPoint=nil; previousAngle=nil; arc=0; strokes=0; cancelSniff()
         faceSeen = -100; previousFace=false; lastStroke = -100
     }
 
@@ -171,7 +177,11 @@ final class Behavior {
     func pointer(_ point: CGPoint, zone: Zone, at now: Double) {
         let onFace=zone == .head || zone == .chin || zone == .nose
         defer { previousPoint=point; previousTime=now; previousFace=onFace }
-        guard let old=previousPoint else { return }
+        guard let old=previousPoint else {
+            // Keep the approach side when the very next sample lands at the center.
+            _ = xhSnoutVisit(&snout,point.x,point.y,0,now,0)
+            return
+        }
         let dist=hypot(point.x-old.x,point.y-old.y)
         if dist>0.5 && zone != .air {
             notice(at:now)
@@ -180,11 +190,28 @@ final class Behavior {
         }
         let dt=max(0.012,min(0.3,now-previousTime))
         let speed=dist/dt
+        let passive=[Mood.sit,.watch,.listen,.wash,.lick,.yawn].contains(mood)
+        let muzzle=xhAtSnout(point.x,point.y) != 0
+        let nose=xhSnoutVisit(&snout,point.x,point.y,speed,now,
+            zone != .air && (passive || mood == .sniff) ? 1:0)
+        if nose != 0 {
+            notice(at:now)
+            noseStep=Int(nose)
+            if mood != .sniff {
+                let clip=nose<0 ? "sniff_left":"sniff"
+                enter(.sniff,at:now,for:bank.clipDuration(clip),keep:true)
+                approachClip=clip
+                arc=0; previousAngle=nil; strokes=0; gazeSince=nil
+                nextGesture=ends
+            }
+            return
+        }
+        if noseStep != 0 && xhNearMuzzle(point.x,point.y)==0 {noseStep=0}
         let dx=point.x-102, dy=point.y-126
         let radius=hypot(dx,dy)
         let oldX=old.x-102,oldY=old.y-126
         if hypot(oldX,oldY)>=110 && dist>0 && now-previousTime<=0.30 &&
-            now>=nextGesture && [.sit,.watch,.listen,.wash,.lick,.yawn].contains(mood) {
+            now>=nextGesture && passive && !muzzle {
             // A fast cursor can enter and leave the zone between two display ticks.
             let fraction=min(1,max(0,-(oldX*(point.x-old.x)+oldY*(point.y-old.y))/(dist*dist)))
             if hypot(oldX+fraction*(point.x-old.x),oldY+fraction*(point.y-old.y))<110 {
@@ -192,7 +219,7 @@ final class Behavior {
                 let clip=reaction.rawValue+(oldX<0 ? "_left":"")
                 enter(reaction,at:now,for:bank.clipDuration(clip),keep:true)
                 approachClip=clip
-                arc=0;previousAngle=nil;strokes=0;noseSince=nil
+                arc=0;previousAngle=nil;strokes=0;gazeSince=nil
                 nextGesture=ends
                 return
             }
@@ -227,7 +254,7 @@ final class Behavior {
                 let saved=resume
                 enter(chin ? .chin:.rub,at:now,for:chin ? 1.5:1.3,keep:true)
                 if approach {resume=saved}
-                strokes=0;arc=0;previousAngle=nil;noseSince=nil;nextGesture=ends
+                strokes=0;arc=0;previousAngle=nil;gazeSince=nil;nextGesture=ends
                 return
             }
         }
@@ -238,7 +265,7 @@ final class Behavior {
             return
         }
         guard [.sit,.yawn,.wash,.listen,.lick,.watch,.circle,.hide,.rub,.chin,.gaze].contains(mood) else {
-            noseSince=nil; strokes=0; return
+            gazeSince=nil; strokes=0; return
         }
         if abs(arc) >= 5.6 * Double.pi {
             enter(.pounce,at:now,for:1.2); arc=0; return
@@ -257,12 +284,12 @@ final class Behavior {
             enter(.hide,at:now,for:2.4);faceSeen = -100;return
         }
         if zone == .nose || zone == .head || zone == .chin { faceSeen=now }
-        if zone == .nose && speed<40 {
-            if noseSince==nil { noseSince=now }
-            if now-(noseSince ?? now)>1.35 && mood != .gaze {
-                enter(.gaze,at:now,for:2.7);noseSince=now+3;return
+        if zone == .nose && xhEyeBridge(point.x,point.y) != 0 && speed<40 {
+            if gazeSince==nil { gazeSince=now }
+            if now-(gazeSince ?? now)>1.35 && mood != .gaze {
+                enter(.gaze,at:now,for:2.7);gazeSince=now+3;return
             }
-        } else { noseSince=nil }
+        } else { gazeSince=nil }
 
     }
 

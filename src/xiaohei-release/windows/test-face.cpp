@@ -9,7 +9,7 @@ int main() {
     if(!window)return 3;
     int failures=0;
     for(double scale:{.5,.64,.85,1.0}){
-        for(string input:{"nose","approach","chin","air","fast","dwell","hold","paw","tail"}){
+        for(string input:{"nose","approach","chin","air","fast","dwell","sniff","hold","paw","tail"}){
             Pet p;
             p.x=310;p.y=324;p.s=scale;p.wander=p.idle=now()+99;
             double t=now();
@@ -43,8 +43,11 @@ int main() {
                 for(int x=55;x<=155;x+=20)sample(x,95,.015);
                 ok=p.mood!="rub";
             }else if(input=="dwell"){
-                for(int i=0;i<80;i++)sample(102,128,.02);
+                for(int i=0;i<80;i++)sample(102,116,.02);
                 ok=p.mood=="gaze";
+            }else if(input=="sniff"){
+                for(int i=0;i<80;i++)sample(92,146,.02);
+                ok=p.mood=="sniff_left" && p.noseStep==-1;
             }else if(input=="hold"){
                 p.play("rub");double first=p.started;
                 for(int i=0;i<28;i++)sample(i%2?84:95,94,.03);

@@ -52,7 +52,7 @@ struct Updates {
     bool manual=false,loading=false,automatic=!setting(L"ManualOnly",0);
     double next=0,pause=9;
     Json pending,program;
-    wstring version=L"罗小黑桌宠 1.23 · 测试版";
+    wstring version=L"罗小黑桌宠 1.24.1";
     void notice(const wstring& message){
         auto n=tray;n.uFlags=NIF_INFO;n.dwInfoFlags=NIIF_INFO|NIIF_NOSOUND;
         lstrcpyn(n.szInfoTitle,L"罗小黑桌宠",64);lstrcpyn(n.szInfo,message.c_str(),256);
@@ -85,7 +85,7 @@ struct Updates {
             of.Flags=OFN_FILEMUSTEXIST|OFN_NOCHANGEDIR|OFN_PATHMUSTEXIST;
             if(GetOpenFileName(&of))run(L"import \""+wstring(file)+L"\"",true);
         }
-        if(cmd==24)MessageBox(h,(history()+L"1.23 · 修复眼周移动时的闪烁和动作切换黑影\n1.22 · 饭点开饭，久等会无聊发呆，简化点击互动\n1.21 · 眼睛会跟着光标转，安静时偶尔偷偷挪步\n1.20 · 修复前爪轮廓、动作衔接和摸脸反馈\n1.19 · 加入素材热更新和程序更新提醒").c_str(),L"小黑的更新记录",MB_OK);
+        if(cmd==24)MessageBox(h,(history()+L"1.24.1 · 双端安装包版本同步，Windows 保留原有互动\n1.24 · 低处松手摊成猫毯，鼻尖左右都能闭眼探嗅\n1.23 · 修复眼周移动时的闪烁和动作切换黑影\n1.22 · 饭点开饭，久等会无聊发呆，简化点击互动\n1.21 · 眼睛会跟着光标转，安静时偶尔偷偷挪步\n1.20 · 修复前爪轮廓、动作衔接和摸脸反馈\n1.19 · 加入素材热更新和程序更新提醒").c_str(),L"小黑的更新记录",MB_OK);
     }
     bool poll(HWND h,double t){
         if(!job.valid()){
@@ -110,7 +110,7 @@ struct Updates {
     }
     void activate(){
         auto item=pending.at("Assets");wstring v=wide(item.at("Version").get<string>());
-        version=L"程序 1.23 · 素材 "+v;
+        version=L"程序 1.24.1 · 素材 "+v;
         artDirectory=wide(pending.at("Directory").get<string>());
         pause=pending.at("Pause").get<double>();if(pause<2||pause>30)pause=9;
         if(pending.at("Status")!="current"){

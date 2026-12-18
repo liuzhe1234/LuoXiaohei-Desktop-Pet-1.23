@@ -7,6 +7,7 @@ struct Tiptoe {
     let direction: CGFloat
     let stride: CGFloat
     let invited: Bool
+    let fromSniff: Bool
     let reachIndex: Int
     var count: Int
     var traveled: CGFloat = 0
@@ -26,12 +27,13 @@ struct Tiptoe {
     }
 
     init?(x: CGFloat, limits: ClosedRange<CGFloat>, scale: CGFloat, direction: CGFloat,
-          invited: Bool, start: Double, steps: Int = 1) {
+          invited: Bool, start: Double, steps: Int = 1, fromSniff: Bool = false) {
         let room = direction > 0 ? limits.upperBound - x : x - limits.lowerBound
         guard room > 0.5 else { return nil }
         self.start = start
         self.direction = direction
         self.invited = invited
+        self.fromSniff = fromSniff
         let unit = 32 * scale
         let distance = min(room, CGFloat(invited ? 1 : min(2,max(1,steps))) * unit)
         // A long stride cannot be drawn with the normal paw separation.
@@ -51,7 +53,7 @@ struct Tiptoe {
         var cel: CelAddress
         var distance = CGFloat(whole) * stride
         if frame < 12 {
-            cel = CelAddress(clip:clip, index:frame)
+            cel = CelAddress(clip:fromSniff ? clip+"Ready":clip, index:frame)
         } else if whole < count {
             let u = CGFloat(local % 8) / 8
             distance += stride * (CGFloat(local / 8) + u * u * (3 - 2 * u)) / 2

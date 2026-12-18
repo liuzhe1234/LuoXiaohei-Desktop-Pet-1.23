@@ -29,7 +29,7 @@ var root string
 var invalid = errors.New("invalid update")
 
 // The bundled app may have no update receipt on a clean install.
-const bundledBuild = 24
+const bundledBuild = 26
 const maxSize = 200 << 20
 
 type Manifest struct {

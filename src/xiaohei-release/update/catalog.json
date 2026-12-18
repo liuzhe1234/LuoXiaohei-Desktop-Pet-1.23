@@ -9,7 +9,7 @@
  ],
  "Grab/low.png": [
   1440,
-  1200
+  1920
  ],
  "Grab/recover-0.png": [
   1440,
@@ -319,6 +319,10 @@
   1920,
   1920
  ],
+ "Tiptoe/tipLeftReady.png": [
+  1440,
+  480
+ ],
  "Tiptoe/tipRight.png": [
   1440,
   1920
@@ -330,6 +334,10 @@
  "Tiptoe/tipRight1.png": [
   1920,
   1920
+ ],
+ "Tiptoe/tipRightReady.png": [
+  1440,
+  480
  ],
  "bat.png": [
   960,

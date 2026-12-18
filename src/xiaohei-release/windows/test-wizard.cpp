@@ -20,7 +20,7 @@ void launch(wstring path){
 int main(){
     wchar_t dir[260];SHGetFolderPath(nullptr,CSIDL_LOCAL_APPDATA,nullptr,0,dir);
     wstring root=wstring(dir)+L"\\Programs\\Xiaohei";
-    const wchar_t* name=L"罗小黑桌宠 1.23 安装向导";
+    const wchar_t* name=L"罗小黑桌宠 1.24.1 安装向导";
     auto enabled=[](){return RegGetValue(HKEY_CURRENT_USER,L"Software\\Microsoft\\Windows\\CurrentVersion\\Run",L"Studio.Xiaohei.WindowFriend",RRF_RT_REG_SZ,nullptr,nullptr,nullptr)==0;};
     for(int round=0;round<4;round++){
         launch(L"Xiaohei-Windows-x64.exe");HWND h=waitWindow(name);check(h,"welcome");

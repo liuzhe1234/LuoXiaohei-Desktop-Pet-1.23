@@ -68,10 +68,14 @@ func acceptReactions(_ l:Ledger, bank:SpriteBank) throws {
     point(160,145,.body,33.3);try l.require("I08",b.mood == .found && pose(33.85).clip=="found" && moves(33.31,33.85,5,10),"另一侧重新出现后看回来")
     fresh(.heixiu,36);b.touch(.friend,at:36.2)
     try l.require("I09",pose(36.4).clip=="chaseHei" && changed(pose(36.4),pose(37.2)) && moves(36.6,37.4,0,20),"小黑向相反方向找，黑咻位置随时间变化")
-    fresh(.sit,41);point(100,129,.nose,41);point(100,129,.nose,41.05);point(100,129,.nose,41.65)
+    fresh(.sit,41);point(100,116,.nose,41);point(100,116,.nose,41.05);point(100,116,.nose,41.65)
     try l.require("I10",b.mood != .gaze,"短暂停留不会立即对视")
-    point(100,129,.nose,42.6)
+    point(100,116,.nose,42.6)
     try l.require("I10",b.mood == .gaze && changed(pose(42.6),pose(43.58)) && moves(43.58,44.55,0,15),"持续对视后慢眨和放松")
+    let sniffer=Behavior(now:0,bank:bank)
+    for i in 0...18 {sniffer.pointer(CGPoint(x:91,y:146),zone:.chin,at:Double(i)/30)}
+    try l.require("I01",sniffer.pose(at:0.6).clip=="sniff_left" && sniffer.noseStep == -1,
+                  "鼻尖停留触发探嗅，鼻口和下巴交界也能识别")
     fresh(.sit,48);stroke(.chin,155,48)
     try l.require("I11",b.mood == .chin && pose(48.85).clip=="chin" && moves(b.started,b.started+0.60,3,10),"挠下巴抬头，使用独立下巴动作")
     let c=Behavior(now:52,bank:bank)

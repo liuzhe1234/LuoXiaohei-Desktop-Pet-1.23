@@ -73,7 +73,7 @@ func verify(bank:SpriteBank) throws {
     reset(.sit,12);pointer(102,131,.nose,12);pointer(99,249,.air,12.25)
     try expect(b.mood == .hide,"hide below");pointer(160,151,.body,12.48);try expect(b.mood == .found,"reappear")
     reset(.heixiu,15);b.touch(.friend,at:15.3);try expect(b.mood == .chaseHei && b.pose(at:16).clip == "chaseHei","heixiu chase")
-    reset(.sit,18);pointer(101,129,.nose,18);pointer(101,129,.nose,18.1);pointer(101,129,.nose,19.55);try expect(b.mood == .gaze,"eye contact")
+    reset(.sit,18);pointer(101,116,.nose,18);pointer(101,116,.nose,18.1);pointer(101,116,.nose,19.55);try expect(b.mood == .gaze,"eye contact")
     reset(.sit,22)
     for i in 0...12 {pointer(i%2==0 ? 101:109,155,.chin,22+Double(i)*0.09)}
     try expect(b.mood == .chin,"chin strokes")

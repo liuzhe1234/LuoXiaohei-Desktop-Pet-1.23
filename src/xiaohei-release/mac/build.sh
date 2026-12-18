@@ -17,8 +17,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>Install</string>
 <key>CFBundleIdentifier</key><string>studio.xiaohei.installer</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.23</string>
-<key>CFBundleVersion</key><string>24</string>
+<key>CFBundleShortVersionString</key><string>1.24.1</string>
+<key>CFBundleVersion</key><string>26</string>
 <key>CFBundleIconFile</key><string>Pet</string>
 <key>LSMinimumSystemVersion</key><string>12.0</string>
 <key>NSHighResolutionCapable</key><true/>

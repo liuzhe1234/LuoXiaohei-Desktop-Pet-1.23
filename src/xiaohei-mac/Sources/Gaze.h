@@ -1,8 +1,42 @@
 #pragma once
 #include "Routine.h"
+#include "Landing.h"
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+
+// The little teal muzzle straddles the old nose, chin and lifted-paw
+// click targets. Hover uses a separate, fixed ellipse so the moving head
+// cannot make its own pointer leave and re-enter the gesture.
+typedef struct {
+    double x, y, since;
+    int waiting, used, side;
+} XHSnout;
+static inline int xhEyeBridge(double x,double y) {
+    return fabs(x-102)<=12 && y>=109 && y<125;
+}
+static inline int xhAtSnout(double x,double y) {
+    return hypot((x-100)/19., (y-143)/18.)<=1;
+}
+static inline int xhSnoutVisit(XHSnout *v,double x,double y,double speed,double t,int active) {
+    if(fabs(x-100)>22)v->side=x<100?-1:1;
+    if(hypot(x-100,y-143)>48 && speed>0)v->used=0;
+    if(!active || v->used || !xhAtSnout(x,y)){
+        v->waiting=0;
+        return 0;
+    }
+    if(!v->waiting || hypot(x-v->x,y-v->y)>4){
+        v->waiting=1;v->x=x;v->y=y;v->since=t;
+    }
+    if(t-v->since<.40)return 0;
+    v->used=1;
+    v->waiting=0;
+    return fabs(x-100)>3 ? (x<100?-1:1) : (v->side?v->side:1);
+}
+// Pivot to the all-paws-down lead-in just after the eyes have reopened.
+// The rest of the sniff clip is reserved for a return to the seated pose.
+static inline int xhSniffReady(double age) {return age>=1.86 && age<1.99;}
+static inline int xhNearMuzzle(double x,double y){return hypot(x-100,y-143)<=25;}
 
 // Inside the face, follow the pointer with the pupils. Whole-head turns
 // require a wider orbit. A cheek stroke must travel across the bridge,

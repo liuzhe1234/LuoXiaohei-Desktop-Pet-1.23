@@ -144,8 +144,9 @@ struct Canvas {
 struct Stride {
     double start=0,step=0,done=0;
     int count=0,sign=1,reach=8;
-    bool invited=false;
-    void begin(double t,double room,double s,int dir,bool visit){
+    bool invited=false,fromSniff=false;
+    void begin(double t,double room,double s,int dir,bool visit,bool ready=false){
+        fromSniff=ready;
         double len=min(room,(!visit&&rand()%4==0?2:1)*32*s);
         count=max(1,int(ceil(len/(32*s)-1e-5)));step=len/count;
         start=t;done=0;sign=dir;invited=visit;reach=clamp(int(round(step/(4*s))),0,8);
@@ -155,6 +156,7 @@ struct Stride {
         string name=sign<0?"tipLeft":"tipRight";
         double dist=step*whole;
         int cel=frame;
+        if(frame<12&&fromSniff)name+="Ready";
         if(frame>=12&&whole<count){
             double u=(i%8)/8.;
             dist+=step*((i/8)+u*u*(3-2*u))/2;
@@ -193,13 +195,16 @@ struct Pet {
     POINT press{},prev{},lastClick{};double clicked=-5,sideTime=0,lastMove=-5,face=-5,nose=0,stroke=0,arc=0;
     string mood="",zone="";
     XHBrush brush{};
+    XHSnout snout{};
+    int noseStep=0;
     double sampleTime=-1,lastStroke=-1;
     bool wasFace=false,strokeChin=false,wasNearby=false;
     double quietPause()const{return xhPause(updates.pause,double(rand())/RAND_MAX);}
     Stride stride;
     struct Flight {double t=0,fromX=0,fromY=0,toX=0,toY=0,duration=0;int pose=-1;string clip;Edge edge;} fly;
-    void play(string key,double seconds=0){
-        routine.playing=0;stride.count=0;mood=key;started=now();original=-1;
+    void play(string key,double seconds=0,double time=now()){
+        noseStep=0;snout.waiting=0;nose=0;
+        routine.playing=0;stride.count=0;mood=key;started=time;original=-1;
         until=started+(seconds?seconds:key.empty()?0:clips.at(key).duration());
         idle=until+6+rand()%4;
     }
@@ -238,15 +243,22 @@ struct Pet {
         auto r=area(x,y-1);
         return {max(r.left+106*s,edge.id?edge.left+46*s:r.left+106*s),min(r.right-106*s,edge.id?edge.right-46*s:r.right-106*s)};
     }
+    double matLanding(double aim,double top,const Edge& target){
+        auto r=area(aim,top-1);
+        return xhMatLandingX(aim,s,r.left,r.right,target.id?target.left:r.left,target.id?target.right:r.right);
+    }
     void fall(int pose){
         double dest=area(x,y-1).bottom;Edge target{};
         for(auto e:desktop.edges)if(e.fits(x,46*s)&&e.top>=y-5&&e.top<dest&&e.top>area(x,y-1).top+210*s){dest=e.top;target=e;}
         string name=(dest-y>85*s)?"high":"low";
-        fly={now(),x,y,x,dest,clips.at(name).duration()+(pose>=0?7./30:0.),pose,name,target};
+        fly={now(),x,y,name=="low"?matLanding(x,dest,target):x,dest,clips.at(name).duration()+(pose>=0?7./30:0.),pose,name,target};
         edge={};play("");wander=now()+quietPause();
     }
     void rescan(){
         desktop.refresh();
+        followSurface();
+    }
+    void followSurface(){
         if(down)return;
         Edge& active=fly.duration?fly.edge:edge;
         if(!active.id){
@@ -258,7 +270,7 @@ struct Pet {
             auto r=area(nx,e.top);
             if(!e.fits(nx,46*s)||e.top<r.top+210*s||e.top>r.bottom||
                nx<r.left+95*s||nx>r.right-95*s)continue;
-            if(fly.duration){fly.toX=nx;fly.toY=e.top;}
+            if(fly.duration){fly.toX=fly.clip=="low"?matLanding(nx,e.top,e):nx;fly.toY=e.top;}
             else{
                 if(hypot(delta,e.top-y)>35)play("brace");
                 x=nx;y=e.top;
@@ -268,7 +280,9 @@ struct Pet {
         fall(-1);
     }
     const Frame& flying(double t){
-        double elapsed=t-fly.t,phase=min(1.,elapsed/fly.duration);
+        // A support scan can start a passive drop after this tick sampled t.
+        // It has no held pose, so it must never enter the lead-in at t < 0.
+        double elapsed=max(0.,t-fly.t),phase=min(1.,elapsed/fly.duration);
         auto clip=clips.at(fly.clip);
         const Frame *cell=clip.data;
         if(fly.clip=="walk"||fly.clip=="jump"){
@@ -278,13 +292,13 @@ struct Pet {
         }else{
             double lead=fly.pose<0?0:7./30,contact=lead+(fly.clip=="high"?highContact:lowContact);
             double u=min(1.,elapsed/contact); x=fly.fromX+(fly.toX-fly.fromX)*u*u;y=fly.fromY+(fly.toY-fly.fromY)*u*u;
-            if(elapsed<lead){
-                int k=min(6,int(elapsed*30)),index=fly.pose*6+k-1;
+            if(elapsed+1e-6<lead){
+                int k=min(6,int((elapsed+1e-6)*30)),index=fly.pose*6+k-1;
                 cell=k?clips.at("recover").data+index:clips.at("hold").data+fly.pose;
                 y=min(y,fly.toY-((k?recoverBottoms[index]:bottoms[fly.pose])-224)*s);
-            }else while(cell+1<clip.data+clip.count&&cell[1].t<=elapsed-lead)++cell;
+            }else while(cell+1<clip.data+clip.count&&cell[1].t<=elapsed-lead+1e-6)++cell;
         }
-        if(phase>=1){x=fly.toX;y=fly.toY;edge=fly.edge;fly.duration=0;play(fly.clip=="walk"||fly.clip=="jump"?"land":"");scanAt=0;}
+        if(phase>=1||elapsed+1e-6>=fly.duration){x=fly.toX;y=fly.toY;edge=fly.edge;fly.duration=0;play(fly.clip=="walk"||fly.clip=="jump"?"land":"");scanAt=0;}
         return *cell;
     }
     string hit(double a,double b){
@@ -371,7 +385,33 @@ struct Pet {
         if(side&&!visit&&t-sideTime>=.32&&(mood=="sleep"||mood=="stretch"||mood=="heixiu")){
             play("listen");return;
         }
-        bool approach=mood.find("startle")==0||mood.find("sniff")==0;
+        bool sniff=mood.find("sniff")==0;
+        bool approach=mood.find("startle")==0||sniff;
+        bool muzzle=xhAtSnout(dx+110,dy+224);
+        int noseDir=xhSnoutVisit(&snout,dx+110,dy+224,speed,t,!z.empty()&&(passive||sniff));
+        if(noseDir){
+            notice(t);
+            if(!sniff){
+                play(noseDir<0?"sniff_left":"sniff",0,t);
+                arc=stroke=0;
+            }
+            noseStep=noseDir;
+            return;
+        }
+        if(noseStep&&!xhNearMuzzle(dx+110,dy+224))noseStep=0;
+        if(sniff&&xhSniffReady(t-started)){
+            int dir=noseStep?noseStep:(!visit&&t-sideTime>=.32&&t-sideTime<4?side:0);
+            if(dir){
+                auto [lo,hi]=bounds();
+                double room=dir>0?hi-x:x-lo;
+                notice(t);visit=true;noseStep=0;
+                if(room>.5&&hi>lo){
+                    play("",0,t);
+                    stride.begin(t,room,s,dir,true,true);
+                }
+                return;
+            }
+        }
         bool onFace=z=="nose"||z=="chin"||z=="head",chin=z=="chin";
         bool contiguous=onFace&&wasFace&&dt>0&&dt<=.18;
         wasFace=onFace;
@@ -385,17 +425,17 @@ struct Pet {
             }
         }
         if(!passive)return;
-        if(dist&&hypot(ax-mx,ay-my)>=110){
+        if(dist&&!muzzle&&hypot(ax-mx,ay-my)>=110){
             double u=clamp((ax*mx+ay*my)/(dist*dist),0.,1.);
             if(hypot(ax-u*mx,ay-u*my)<110){
-                play(string(dist>20?"startle":"sniff")+(ax-mx<0?"_left":""));return;
+                play(string(dist>20?"startle":"sniff")+(ax-mx<0?"_left":""),0,t);return;
             }
         }
         if(dy>=0&&dy<108&&abs(dx)<120&&t-face<1.9){play("hide");face=-5;return;}
         if(z=="nose"||z=="chin"||z=="head")face=t;
-        if(z=="nose"&&dist<1.35){
+        if(z=="nose"&&xhEyeBridge(dx+110,dy+224)&&speed<40){
             if(!nose)nose=t;
-            if(t-nose>1.35){play("gaze");nose=t+3;return;}
+            if(t-nose>1.35){play("gaze",0,t);nose=t+3;return;}
         }else nose=0;
         if(!mood.empty()&&side&&!visit&&t-sideTime>=.32&&passive)play("");
         if(!mood.empty())return;
@@ -451,7 +491,7 @@ struct Pet {
         prevDown=left;
         if(t>=scanAt){rescan();scanAt=t+.14;}
         if(down&&!drag&&(t-pressed>=.20||hypot(p.x-press.x,p.y-press.y)>4)){
-            drag=true;edge={};play("");held=0;
+            fly.duration=0;drag=true;edge={};play("");held=0;
         }
         if(down||drag||fly.duration)canvas.relax();
         if(drag){
@@ -484,15 +524,17 @@ struct Pet {
         prev=p;
     }
     void mouseDown(){
-        if(fly.duration)return;
-        notice(now());wasFace=false;stroke=0;nose=0;SetCapture(h);GetCursorPos(&press);down=true;pressed=now();originX=x;originY=y;
+        // The longer chin rest can be interrupted by picking the cat up.
+        // Keep painting it until movement or a long press starts a new hold.
+        if(fly.duration && (fly.clip!="low" || now()-fly.t<lowContact+(fly.pose<0?0:7./30)))return;
+        notice(now());wasFace=false;stroke=0;nose=0;noseStep=0;snout.waiting=0;SetCapture(h);GetCursorPos(&press);down=true;pressed=now();originX=x;originY=y;
         zone=hit((press.x-x)/s+110,(press.y-y)/s+224);stride.count=0;wander=pressed+quietPause();
     }
     void mouseUp(){
         if(!down)return;
         down=false;ReleaseCapture();
         if(drag){drag=false;desktop.refresh();y=canvas.last.y+224*s;fall(held);}
-        else touch();
+        else if(!fly.duration)touch();
     }
     void menu(){
         paused=true;HMENU menu=CreatePopupMenu(),sub=CreatePopupMenu();
@@ -510,7 +552,7 @@ struct Pet {
         int cmd=TrackPopupMenu(menu,TPM_RETURNCMD|TPM_RIGHTBUTTON,p.x,p.y,0,h,nullptr);
         DestroyMenu(menu);
         if(cmd)notice(now());
-        if(cmd==1)MessageBox(h,L"摸摸额头、下巴，点耳朵、前爪和尾巴，点鼻口打招呼。连戳胸口会歪头、挡脸。点腰侧会扭动，再点打滚、跑步。\n\n12:00–13:00 和 18:00–19:00 闲下来会吃饭。约 3 分钟没人逗它会无聊，约 8 分钟会发呆，之后每隔约 5 分钟轮换。\n\n光标靠近时，小黑会转动眼睛看你。停在脸旁边，它会挪过来一步。移远后它偶尔会偷偷走一两步。绕着它转圈，或趁它伸懒腰击掌，成功后会开心地庆祝。\n\n长按抓起，拖到窗沿上方再松手。双击窗沿可召唤它。右键小黑或托盘图标可切换大小、退出。",L"和小黑怎么玩",MB_OK);
+        if(cmd==1)MessageBox(h,L"摸摸额头、下巴，点耳朵、前爪和尾巴，点鼻口打招呼。连戳胸口会歪头、挡脸。点腰侧会扭动，再点打滚、跑步。\n\n12:00–13:00 和 18:00–19:00 闲下来会吃饭。约 3 分钟没人逗它会无聊，约 8 分钟会发呆，之后每隔约 5 分钟轮换。\n\n光标靠近时，小黑会转动眼睛看你。停在鼻尖附近，它会放下前爪，闭眼探头嗅两下，睁眼后朝你挪一步。停在两眼之间可以对视。停在脸旁边，它也会挪过来一步。移远后它偶尔会偷偷走一两步。绕着它转圈，或趁它伸懒腰击掌，成功后会开心地庆祝。\n\n长按抓起，在窗沿上方稍稍提起再松手，它会摊成一张猫毯，趴一会儿再抬眼坐好。提起约一只小黑高，它会仰头展爪。双击窗沿可召唤它。右键小黑或托盘图标可切换大小、退出。",L"和小黑怎么玩",MB_OK);
         updates.command(h,cmd);
         if(cmd==2){auto r=area(p.x,p.y);x=(r.left+r.right)/2;y=r.bottom;edge={};fly={};play("");}
         if(cmd==3)DestroyWindow(h);

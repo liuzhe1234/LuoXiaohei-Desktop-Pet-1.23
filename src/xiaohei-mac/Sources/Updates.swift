@@ -11,6 +11,7 @@ final class PetUpdates: NSObject {
     let defaults:UserDefaults
     private var busy=false
     private var popup:NSPanel?
+    private var dialogPendingOrVisible=false
     private var scheduled:Timer?
     private var history:[String] { defaults.stringArray(forKey:"updateHistory") ?? [] }
     private var automatic:Bool { !defaults.bool(forKey:"noAutomaticUpdates") }
@@ -28,7 +29,7 @@ final class PetUpdates: NSObject {
         let sub=NSMenu(title:"更新")
         let container=NSMenuItem(title:"版本与更新",action:nil,keyEquivalent:"")
         menu.addItem(container);container.submenu=sub
-        sub.addItem(title);title.title="罗小黑桌宠 1.23 · 测试版"
+        sub.addItem(title);title.title="罗小黑桌宠 1.24.1"
         sub.addItem(.separator())
         checkItem.title="检查更新…";checkItem.action = #selector(check);checkItem.target=self;sub.addItem(checkItem)
         autoItem.title="自动检查并更新素材";autoItem.action = #selector(toggle);autoItem.target=self
@@ -47,19 +48,35 @@ final class PetUpdates: NSObject {
         if automatic {poll()}
     }
     @objc private func pick(){
-        let p=NSOpenPanel();p.title="选择小黑的签名更新包";p.allowedFileTypes=["xh"];p.allowsMultipleSelection=false
-        NSApp.activate(ignoringOtherApps:true)
-        if p.runModal() == .OK,let f=p.url{run(["import",f.path],manual:true)}
+        presentDialog { updates in
+            let p=NSOpenPanel();p.title="选择小黑的签名更新包";p.allowedFileTypes=["xh"];p.allowsMultipleSelection=false
+            NSApp.activate(ignoringOtherApps:true)
+            if p.runModal() == .OK,let f=p.url{updates.run(["import",f.path],manual:true)}
+        }
     }
     @objc private func log(){
-        message("小黑的更新记录",(history+["1.23 · 修复眼周移动时的闪烁和动作切换黑影\n1.22 · 饭点开饭，久等会无聊发呆，简化点击互动\n1.21 · 眼睛会跟着光标转，安静时偶尔偷偷挪步\n1.20 · 修复前爪轮廓、动作衔接和摸脸反馈\n1.19 · 加入素材热更新与程序更新提醒"]).joined(separator:"\n\n"))
+        message("小黑的更新记录",(history+["1.24.1 · Mac 更新窗口在菜单关闭后弹出，可按 Esc 稍后更新\n1.24 · 低处松手摊成猫毯，鼻尖左右都能闭眼探嗅\n1.23 · 修复眼周移动时的闪烁和动作切换黑影\n1.22 · 饭点开饭，久等会无聊发呆，简化点击互动\n1.21 · 眼睛会跟着光标转，安静时偶尔偷偷挪步\n1.20 · 修复前爪轮廓、动作衔接和摸脸反馈\n1.19 · 加入素材热更新与程序更新提醒"]).joined(separator:"\n\n"))
     }
     @objc private func check(){
+        if busy {bubble("正在检查，请稍等一下");return}
         if let item=waiting {confirm(item)} else {run(["check"],manual:true)}
     }
+    private func presentDialog(_ show:@escaping (PetUpdates)->Void){
+        guard !dialogPendingOrVisible else{return}
+        dialogPendingOrVisible=true
+        // The main dispatch queue is also serviced while AppKit tracks a menu.
+        // Enter the app-modal loop only after returning to the default mode.
+        RunLoop.main.perform(inModes:[.default]){[weak self] in
+            guard let self else{return}
+            defer {self.dialogPendingOrVisible=false}
+            show(self)
+        }
+    }
     private func message(_ text:String,_ info:String){
-        let a=NSAlert();a.messageText=text;a.informativeText=info;a.addButton(withTitle:"知道了")
-        NSApp.activate(ignoringOtherApps:true);a.runModal()
+        presentDialog { _ in
+            let a=NSAlert();a.messageText=text;a.informativeText=info;a.addButton(withTitle:"知道了")
+            NSApp.activate(ignoringOtherApps:true);a.runModal()
+        }
     }
     private func bubble(_ text:String){
         guard let panel else{return}
@@ -77,17 +94,20 @@ final class PetUpdates: NSObject {
         DispatchQueue.main.asyncAfter(deadline:.now()+4){[weak p] in p?.orderOut(nil)}
     }
     private func confirm(_ item:UpdateResult.Release){
-        let a=NSAlert();a.messageText="小黑准备好更新到 "+item.Version+" 了"
-        a.informativeText=item.Notes+"\n\n更新时只会重启桌宠。"
-        a.addButton(withTitle:"立即更新");a.addButton(withTitle:"稍后")
-        NSApp.activate(ignoringOtherApps:true)
-        if a.runModal() == .alertFirstButtonReturn {run(["apply",String(item.Seq)],manual:true)}
+        presentDialog { updates in
+            let a=NSAlert();a.messageText="小黑准备好更新到 "+item.Version+" 了"
+            a.informativeText=item.Notes+"\n\n更新时只会重启桌宠。"
+            a.addButton(withTitle:"立即更新")
+            a.addButton(withTitle:"稍后").keyEquivalent="\u{1b}"
+            NSApp.activate(ignoringOtherApps:true)
+            if a.runModal() == .alertFirstButtonReturn {updates.run(["apply",String(item.Seq)],manual:true)}
+        }
     }
     func activate(bank:SpriteBank){
         guard let r=pending,let item=r.Assets else{return}
         bank.switchArt(URL(fileURLWithPath:r.Directory))
         pause=r.Pause>0 ? r.Pause:nil;pending=nil
-        title.title="程序 1.23 · 素材 "+item.Version
+        title.title="程序 1.24.1 · 素材 "+item.Version
         if r.Status != "current"{
             defaults.set(Array((["素材 "+item.Version+" · "+item.Notes]+history).prefix(12)),forKey:"updateHistory")
             bubble("喵，换好啦！  "+item.Version)

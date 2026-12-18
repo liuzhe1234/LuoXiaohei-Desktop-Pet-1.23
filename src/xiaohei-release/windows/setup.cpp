@@ -107,7 +107,7 @@ void install(HWND h){
             changed++;
             if(!MoveFile(stages[i].c_str(),target))throw runtime_error("move");
         }
-        set(appKey,L"DisplayName",title);set(appKey,L"DisplayIcon",exe);set(appKey,L"DisplayVersion",L"1.23");
+        set(appKey,L"DisplayName",title);set(appKey,L"DisplayIcon",exe);set(appKey,L"DisplayVersion",L"1.24.1");
         set(appKey,L"InstallLocation",root);set(appKey,L"UninstallString",quoted(removePath));
         DWORD size=66500,yes=1;
         RegSetKeyValue(HKEY_CURRENT_USER,appKey,L"EstimatedSize",REG_DWORD,&size,sizeof(size));

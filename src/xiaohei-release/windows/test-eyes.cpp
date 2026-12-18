@@ -41,12 +41,24 @@ int main(){
         POINT distant={lround(p.x+360*s),LONG(p.y)};p.pointer(distant,t+=1./30);
         assert(p.wander>=t+4 && p.wander<=t+9 && !p.stride.count);
         for(int dir:{-1,1}){
-            p.prev=distant;p.visit=false;p.side=0;p.play("");p.wander=p.idle=t+100;
-            POINT side={lround(p.x+dir*117*s),lround(p.y-100*s)};
+            // Approach the near edge from the same side. Jumping across the
+            // whole cat is a separate fast-pass reaction, checked below.
+            p.prev={lround(p.x+dir*360*s),LONG(p.y)};p.visit=false;p.side=0;p.play("");p.wander=p.idle=t+100;
+            POINT side={lround(p.x+dir*121*s),lround(p.y-100*s)};
             for(int i=0;i<15;i++){p.pointer(side,t+=1./30);p.prev=side;}
             assert(p.stride.count==1 && p.stride.invited && p.stride.sign==dir);
             p.stride.count=0;
             for(int i=0;i<70;i++){p.pointer(side,t+=1./30);assert(!p.stride.count);}
+        }
+        for(int dir:{-1,1}){
+            p.prev={lround(p.x-dir*360*s),LONG(p.y)};p.visit=false;p.side=0;p.play("");p.wander=p.idle=t+100;
+            POINT across={lround(p.x+dir*117*s),lround(p.y-100*s)};
+            p.pointer(across,t+=1./30);p.prev=across;
+            assert(p.mood==(dir>0?"startle_left":"startle")&&!p.stride.count);
+            for(int i=0;i<80&&!p.stride.count;i++)p.pointer(across,t+=1./30);
+            assert(p.stride.count==1&&p.stride.invited&&p.stride.sign==dir);
+            p.stride.count=0;
+            for(int i=0;i<70;i++){p.pointer(across,t+=1./30);assert(!p.stride.count);}
         }
         for(int i=0;i<500;i++){
             Stride path;path.begin(t,500,s,1,false);

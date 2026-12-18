@@ -57,7 +57,7 @@ def moving_palm(right,phase,scale):
     return palm
 
 
-def foreleg(right, shoulder, tip, scale, *, plant=None, air=0, splay=0):
+def foreleg(right, shoulder, tip, scale, *, plant=None, air=0, splay=0, weight=0):
     """Return one opaque limb, its offset and the centre of the visible paw.
 
     The planted 09 cel ends at an open wrist. Continue its two sides up to
@@ -111,6 +111,14 @@ def foreleg(right, shoulder, tip, scale, *, plant=None, air=0, splay=0):
         r=(12.8+u*1.7)*(1-t)+(14+u*1.7)*t
         a=(px-left)*scale;b=(py-top)*scale;r*=scale
         pen.ellipse((a-r,b-r,a+r,b+r),fill=255)
+    if weight:
+        # The upper foreleg bends about the wrist under the sniffing head.
+        # Move the outline before inking, tapering the offset to zero at the
+        # planted wrist so there is no seam through the palm.
+        for row in range(max(0,round((176-top)*scale))):
+            bend=min(1,max(0,(176-top-row/scale)/19))
+            dx=round(weight*scale*bend*bend*(3-2*bend))
+            if dx:mask.paste(mask.crop((0,row,size[0],row+1)),(dx,row))
     # Draw a single contour around the union. Reuse the approved 09 palm
     # texture only on the closed end, away from its original cut line.
     mask=mask.filter(ImageFilter.GaussianBlur(scale*1.65)).point(lambda x:255 if x>=120 else 0)
